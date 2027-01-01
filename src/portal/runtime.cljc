@@ -188,7 +188,7 @@
      :org.babashka/nbb (= Atom (type o))
      :cljs (satisfies? cljs.core/IAtom o)
      :lpy (instance? basilisp.lang.atom/Atom o)
-     :jank (= "atom" (type o))))
+     :jank (= 'jank.runtime.obj.atom (type o))))
 
 (defn- notify [session-id a]
   (when-let [request @request]
