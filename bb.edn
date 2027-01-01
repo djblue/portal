@@ -1,6 +1,6 @@
 {:paths ["src" "resources" "dev" "test"]
  :deps {io.aviso/pretty {:mvn/version "1.4.4"}}
- :min-bb-version "0.6.4"
+ :min-bb-version "1.13.221"
  :tasks {app    tasks.pwa/pwa
          deps   tasks.deps/fix-deps
          ci     tasks.ci/ci
@@ -20,4 +20,5 @@
          deploy tasks.deploy/all
          py     tasks.py/-main
          jank   tasks.jank/-main
-         bench  tasks.bench/-main}}
+         bench  tasks.bench/-main
+         install tasks.jar/install}}

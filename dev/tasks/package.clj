@@ -5,8 +5,8 @@
             [tasks.build :refer [build extensions]]
             [tasks.info :refer [options version]]
             [tasks.jank :as jank]
-            [tasks.py :as py]
-            [tasks.tools :refer [clj]]))
+            [tasks.jar :as jar]
+            [tasks.py :as py]))
 
 (defn- options->licenses [{:keys [license]}]
   [:licenses
@@ -117,7 +117,7 @@
            (fs/glob ".portal/vendor" "**")
            (fs/glob ".portal/include" "**"))))
     (pom)
-    (clj "-M:dev" "-m" :tasks.jar)))
+    (jar/build)))
 
 (defn all
   "Package all release artifacts."

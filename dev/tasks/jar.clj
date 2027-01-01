@@ -2,7 +2,7 @@
   (:require [clojure.tools.build.api :as b]
             [tasks.info :refer [options]]))
 
-(defn -main []
+(defn build []
   (let [{:keys [class-dir jar-file]} options]
     (b/copy-dir {:src-dirs   ["src/portal"]
                  :target-dir (str class-dir "/portal")})
@@ -17,3 +17,6 @@
     (b/delete {:path (str class-dir "/portal/extensions/")})
     (b/jar {:class-dir class-dir :jar-file  jar-file})
     (shutdown-agents)))
+
+(defn install []
+  (b/install (assoc options :basis (b/create-basis options))))
